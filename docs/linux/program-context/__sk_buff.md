@@ -265,7 +265,7 @@ This field contains the source IPv4 address of the socket. `BPF_CGROUP_INET4_POS
 ### `src_ip6`
 [:octicons-tag-24: v5.1](https://github.com/torvalds/linux/commit/aa65d6960a98fc15a96ce361b26e9fd55c9bccc5)
 
-This field contains the source IPv6 address of the socket. `BPF_CGROUP_INET4_POST_BIND` and `BPF_CGROUP_INET6_POST_BIND` attached programs can read this field. Other attach types are not allowed to read or write this field.
+This field contains the source IPv6 address of the socket. `BPF_CGROUP_INET6_POST_BIND` attached programs can read this field. Other attach types are not allowed to read or write this field.
 
 ### `src_port`
 [:octicons-tag-24: v5.1](https://github.com/torvalds/linux/commit/aa65d6960a98fc15a96ce361b26e9fd55c9bccc5)
@@ -280,12 +280,12 @@ This field contains the destination port of the socket in network byte order. `B
 ### `dst_ip4`
 [:octicons-tag-24: v5.1](https://github.com/torvalds/linux/commit/aa65d6960a98fc15a96ce361b26e9fd55c9bccc5)
 
-This field contains the destination IPv4 address of the socket. `BPF_CGROUP_INET4_POST_BIND` attached program can read this field. Other attach types are not allowed to read or write this field.
+This field contains the destination IPv4 address of the socket. A program of any attach type can read this field.
 
 ### `dst_ip6`
 [:octicons-tag-24: v5.1](https://github.com/torvalds/linux/commit/aa65d6960a98fc15a96ce361b26e9fd55c9bccc5)
 
-This field contains the destination IPv6 address of the socket. `BPF_CGROUP_INET4_POST_BIND` and `BPF_CGROUP_INET6_POST_BIND` attached programs can read this field. Other attach types are not allowed to read or write this field.
+This field contains the destination IPv6 address of the socket. A program of any attach type can read this field.
 
 ### `state`
 [:octicons-tag-24: v5.1](https://github.com/torvalds/linux/commit/aa65d6960a98fc15a96ce361b26e9fd55c9bccc5)
@@ -314,7 +314,7 @@ enum {
 [:octicons-tag-24: v5.8](https://github.com/torvalds/linux/commit/c3c16f2ea6d20159903cf93afbb1155f3d8348d5)
 
 This field contains the receive queue number for the connection. The Rx queue
-is marked in `tcp_finish_connect()` and is otherwise `-1`.
+is marked in `tcp_finish_connect()`, `tcp_conn_request()`, `tcp_v4_do_rcv()`, `tcp_v6_do_rcv()`, `__udp_queue_rcv_skb()`, `tcp_child_process()`, `tcp_fastopen_create_child()` along with some more spots and is otherwise `-1`.
 
 [^1]: [https://www.spinics.net/lists/netdev/msg235744.html](https://www.spinics.net/lists/netdev/msg235744.html)
 [^2]: [https://www.kernel.org/doc/Documentation/networking/multiqueue.txt](https://www.kernel.org/doc/Documentation/networking/multiqueue.txt)
