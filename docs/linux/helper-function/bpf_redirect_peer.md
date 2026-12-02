@@ -14,9 +14,14 @@ description: "This page documents the 'bpf_redirect_peer' eBPF helper function, 
 
 
 <!-- [HELPER_FUNC_DEF] -->
-Redirect the packet to another net device of index _ifindex_. This helper is somewhat similar to **bpf_redirect**(), except that the redirection happens to the _ifindex_' peer device and the netns switch takes place from ingress to ingress without going through the CPU's backlog queue.
+Redirect the packet to another net device of index _ifindex_. This helper is somewhat similar to **bpf_redirect**(), except that the redirection happens to the _ifindex_' peer device. The helper is currently only supported for tc BPF program types for veth and netkit target device types. The peer device must reside in a different network namespace.
 
-The _flags_ argument is reserved and must be 0. The helper is currently only supported for tc BPF program types at the ingress hook and for veth and netkit target device types. The peer device must reside in a different network namespace.
+By default, when _flags_ is 0, the netns switch takes place from ingress to ingress without going through the CPU's backlog queue. In this mode, the helper is only supported on the ingress hook of devices.
+
+<!-- [FEATURE_TAG](bpf_redirect_peer) -->
+[:octicons-tag-24: v7.2](https://github.com/torvalds/linux/commit/509ca545d425512f83ca70093f6d836ec8ab5bd1)
+<!-- [/FEATURE_TAG] -->
+The **BPF_F_EGRESS** value in _flags_ tells **bpf_redirect_peer**() to emit the packet in the *egress* direction of the peer device. This can be a useful alternative to **bpf_redirect**() with `BPF_F_INGRESS` when using netkit, allowing you to emit traffic from another namespace such that it is processed by the netkit peer device's BPF attachment.
 
 ### Returns
 
