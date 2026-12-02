@@ -14,9 +14,9 @@ description: "This page documents the 'bpf_load_hdr_opt' eBPF helper function, i
 
 
 <!-- [HELPER_FUNC_DEF] -->
-Load header option.  Support reading a particular TCP header option for bpf program (**BPF_PROG_TYPE_SOCK_OPS**).
+Load header option.  Support reading a particular TCP header option for bpf program (**BPF_PROG_TYPE_SOCK_OPS**).  For the **bpf_tcp_ops** struct_ops, this helper can be called from the **parse_hdr**() and **write_hdr_opt**() operators.
 
-If _flags_ is 0, it will search the option from the _skops_**->skb_data**.  The comment in **struct bpf_sock_ops** has details on what skb_data contains under different _skops_**->op**.
+If _flags_ is 0, it will search the option from the packet associated with the current operation.  For **BPF_PROG_TYPE_SOCK_OPS**, the comment in **struct bpf_sock_ops** has details on what skb_data contains under different _op_.
 
 The first byte of the _searchby_res_ specifies the kind that it wants to search.
 
@@ -32,7 +32,7 @@ _len_ must be at least 2 bytes which is the minimal size of a header option.
 
 Supported flags:
 
-* **BPF_LOAD_HDR_OPT_TCP_SYN** to search from the saved_syn packet or the just-received syn packet.
+* **BPF_LOAD_HDR_OPT_TCP_SYN** to search from the saved_syn packet or the just-received syn packet. Not supported by the **bpf_tcp_ops** struct_ops, which rejects all flags.
 
 ### Returns
 
@@ -48,9 +48,9 @@ Supported flags:
 
 **-EFAULT** on failure to parse the header options in the packet.
 
-**-EPERM** if the helper cannot be used under the current _skops_**->op**.
+**-EPERM** if the helper cannot be used under the current operation.
 
-`#!c static long (* const bpf_load_hdr_opt)(struct bpf_sock_ops *skops, void *searchby_res, __u32 len, __u64 flags) = (void *) 142;`
+`#!c static long (* const bpf_load_hdr_opt)(void *ctx, void *searchby_res, __u32 len, __u64 flags) = (void *) 142;`
 <!-- [/HELPER_FUNC_DEF] -->
 
 ## Usage

@@ -32,7 +32,13 @@ The following flags are supported at this time:
 * **BPF_F_ADJ_ROOM_ENCAP_L4_GRE**, **BPF_F_ADJ_ROOM_ENCAP_L4_UDP**: Use with ENCAP_L3 flags to further specify the tunnel type.
 * **BPF_F_ADJ_ROOM_ENCAP_L2**(_len_): Use with ENCAP_L3/L4 flags to further specify the tunnel type; _len_ is the length of the inner MAC header.
 * **BPF_F_ADJ_ROOM_ENCAP_L2_ETH**: Use with BPF_F_ADJ_ROOM_ENCAP_L2 flag to further specify the L2 type as Ethernet.
-* **BPF_F_ADJ_ROOM_DECAP_L3_IPV4**, **BPF_F_ADJ_ROOM_DECAP_L3_IPV6**: Indicate the new IP header version after decapsulating the outer IP header. Used when the inner and outer IP versions are different.
+* **BPF_F_ADJ_ROOM_DECAP_L3_IPV4**, **BPF_F_ADJ_ROOM_DECAP_L3_IPV6**: Indicate the new IP header version after decapsulating the outer IP header. Used when the inner and outer IP versions are different. These flags only trigger a protocol change without clearing any tunnel-specific GSO flags.
+* **BPF_F_ADJ_ROOM_DECAP_L4_GRE**: Clear GRE tunnel GSO flags (SKB_GSO_GRE and SKB_GSO_GRE_CSUM) when decapsulating a GRE tunnel.
+* **BPF_F_ADJ_ROOM_DECAP_L4_UDP**: Clear UDP tunnel GSO flags (SKB_GSO_UDP_TUNNEL and SKB_GSO_UDP_TUNNEL_CSUM) when decapsulating a UDP tunnel.
+* **BPF_F_ADJ_ROOM_DECAP_IPXIP4**: Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) when decapsulating a tunnel with an outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
+* **BPF_F_ADJ_ROOM_DECAP_IPXIP6**: Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) when decapsulating a tunnel with an outer IPv6 header (IPv6-in-IPv6 or IPv4-in-IPv6).
+
+When using the decapsulation flags above, the skb->encapsulation flag is automatically cleared if all tunnel-specific GSO flags (SKB_GSO_UDP_TUNNEL, SKB_GSO_UDP_TUNNEL_CSUM, SKB_GSO_GRE, SKB_GSO_GRE_CSUM, SKB_GSO_IPXIP4, SKB_GSO_IPXIP6) have been removed from the packet. This handles cases where all tunnel layers have been decapsulated.
 
 A call to this helper is susceptible to change the underlying packet buffer. Therefore, at load time, all checks on pointers previously done by the verifier are invalidated and must be performed again, if the helper is used in combination with direct packet access.
 

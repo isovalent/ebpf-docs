@@ -18,7 +18,7 @@ Reserve _len_ bytes for the bpf header option.  The space will be used by **bpf_
 
 If **bpf_reserve_hdr_opt**() is called multiple times, the total number of bytes will be reserved.
 
-This helper can only be called during **BPF_SOCK_OPS_HDR_OPT_LEN_CB**.
+This helper can only be called during **BPF_SOCK_OPS_HDR_OPT_LEN_CB**, or from the **hdr_opt_len**() operator of the **bpf_tcp_ops** struct_ops.
 
 ### Returns
 
@@ -28,9 +28,9 @@ This helper can only be called during **BPF_SOCK_OPS_HDR_OPT_LEN_CB**.
 
 **-ENOSPC** if there is not enough space in the header.
 
-**-EPERM** if the helper cannot be used under the current _skops_**->op**.
+**-EPERM** if the helper cannot be used under the current operation.
 
-`#!c static long (* const bpf_reserve_hdr_opt)(struct bpf_sock_ops *skops, __u32 len, __u64 flags) = (void *) 144;`
+`#!c static long (* const bpf_reserve_hdr_opt)(void *ctx, __u32 len, __u64 flags) = (void *) 144;`
 <!-- [/HELPER_FUNC_DEF] -->
 
 ## Usage

@@ -20,7 +20,7 @@ The buffer _from_ should have the whole option that includes the kind, kind-leng
 
 This helper will check for duplicated option by searching the same option in the outgoing skb.
 
-This helper can only be called during **BPF_SOCK_OPS_WRITE_HDR_OPT_CB**.
+This helper can only be called during **BPF_SOCK_OPS_WRITE_HDR_OPT_CB**, or from the **write_hdr_opt**() operator of the **bpf_tcp_ops** struct_ops.
 
 ### Returns
 
@@ -34,9 +34,9 @@ This helper can only be called during **BPF_SOCK_OPS_WRITE_HDR_OPT_CB**.
 
 **-EFAULT** on failure to parse the existing header options.
 
-**-EPERM** if the helper cannot be used under the current _skops_**->op**.
+**-EPERM** if the helper cannot be used under the current operation.
 
-`#!c static long (* const bpf_store_hdr_opt)(struct bpf_sock_ops *skops, const void *from, __u32 len, __u64 flags) = (void *) 143;`
+`#!c static long (* const bpf_store_hdr_opt)(void *ctx, const void *from, __u32 len, __u64 flags) = (void *) 143;`
 <!-- [/HELPER_FUNC_DEF] -->
 
 ## Usage

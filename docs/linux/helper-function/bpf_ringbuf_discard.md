@@ -14,7 +14,7 @@ description: "This page documents the 'bpf_ringbuf_discard' eBPF helper function
 
 
 <!-- [HELPER_FUNC_DEF] -->
-Discard reserved ring buffer sample, pointed to by _data_. If **BPF_RB_NO_WAKEUP** is specified in _flags_, no notification of new data availability is sent. If **BPF_RB_FORCE_WAKEUP** is specified in _flags_, notification of new data availability is sent unconditionally. If **0** is specified in _flags_, an adaptive notification of new data availability is sent.
+Discard reserved ring buffer sample, pointed to by _data_. If **BPF_RB_NO_WAKEUP** is specified in _flags_, no notification of new data availability is sent. Discarded records remain in the ring buffer until consumed by user space, so a later submit using adaptive wakeup might not wake up the consumer. If **BPF_RB_FORCE_WAKEUP** is specified in _flags_, notification of new data availability is sent unconditionally. If **0** is specified in _flags_, an adaptive notification of new data availability is sent.
 
 See 'bpf_ringbuf_output()' for the definition of adaptive notification.
 
