@@ -141,6 +141,7 @@ This attribute specifies additional settings, the meaning of which is map type s
 It has the following meanings per map type:
 
 * `BPF_MAP_TYPE_BLOOM_FILTER` - The lowest 4 bits indicate the number of hash functions (if 0, the bloom filter will default to using 5 hash functions).
+* [`BPF_MAP_TYPE_RHASH`](../map-type/BPF_MAP_TYPE_RHASH.md) - An initial element count hint for sizing the hash table.
 
 ### `value_type_btf_obj_fd`
 
@@ -182,6 +183,8 @@ By default, LRU maps have a single LRU (even per-CPU LRU maps). When set, a LRU 
 <!-- [/FEATURE_TAG] -->
 
 When set, the [`numa_node`](#numa_node) attribute is respected during map creation.
+
+For [`BPF_MAP_TYPE_RHASH`](../map-type/BPF_MAP_TYPE_RHASH.md), the flag is accepted but the allocator does not use the requested node.
 
 ### `BPF_F_RDONLY`
 

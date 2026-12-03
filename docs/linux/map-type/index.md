@@ -11,6 +11,7 @@ hide: toc
 These map types are not limited to a very specific use case but can be used in a number of different use cases to store data.
 
   * [`BPF_MAP_TYPE_HASH`](BPF_MAP_TYPE_HASH.md)
+  * [`BPF_MAP_TYPE_RHASH`](BPF_MAP_TYPE_RHASH.md)
   * [`BPF_MAP_TYPE_ARRAY`](BPF_MAP_TYPE_ARRAY.md)
   * [`BPF_MAP_TYPE_PERCPU_HASH`](BPF_MAP_TYPE_PERCPU_HASH.md)
   * [`BPF_MAP_TYPE_PERCPU_ARRAY`](BPF_MAP_TYPE_PERCPU_ARRAY.md)

@@ -1074,6 +1074,7 @@ hide: toc
 
 ## :octicons-tag-24: v7.2
 
+* `BPF_MAP_TYPE_RHASH` [16b4d3e](https://github.com/torvalds/linux/commit/16b4d3e2fb24aac3e68a8d86e3bc5e302e1b5cb7) (map_types)
 * `scx_bpf_tid_to_task` [41e3312](https://github.com/torvalds/linux/commit/41e3312861eafba171d9620150aaf2e99165d044) (kfuncs)
 * `scx_bpf_cid_to_cpu` [e9b55af](https://github.com/torvalds/linux/commit/e9b55af47edf6e60c9a47b5604c3e15c5162ec86) (kfuncs)
 * `scx_bpf_cpu_to_cid` [e9b55af](https://github.com/torvalds/linux/commit/e9b55af47edf6e60c9a47b5604c3e15c5162ec86) (kfuncs)

@@ -200,6 +200,9 @@
     - name: BPF_MAP_TYPE_INSN_ARRAY
       version: v6.19
       commit: b4ce5923e780d6896d4aaf19de5a27652b8bf1ea
+    - name: BPF_MAP_TYPE_RHASH
+      version: v7.2
+      commit: 16b4d3e2fb24aac3e68a8d86e3bc5e302e1b5cb7
 
 - name: attach_types
   features:
