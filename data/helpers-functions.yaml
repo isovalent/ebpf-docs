@@ -1012,6 +1012,11 @@ maps:
   - name: bpf_map_update_elem
   - name: bpf_map_delete_elem
   - name: bpf_for_each_map_elem
+  BPF_MAP_TYPE_RHASH:
+  - name: bpf_map_lookup_elem
+  - name: bpf_map_update_elem
+  - name: bpf_map_delete_elem
+  - name: bpf_for_each_map_elem
   BPF_MAP_TYPE_ARRAY:
   - name: bpf_map_lookup_elem
   - name: bpf_map_update_elem
