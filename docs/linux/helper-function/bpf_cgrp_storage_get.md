@@ -33,8 +33,11 @@ A bpf_local_storage pointer is returned on success.
 
 ## Usage
 
-!!! example "Docs could be improved"
-    This part of the docs is incomplete, contributions are very welcome
+The `map` argument must be a pointer to a [`BPF_MAP_TYPE_CGRP_STORAGE`](../map-type/BPF_MAP_TYPE_CGRP_STORAGE.md) map definition and `cgroup` a BTF pointer to a `struct cgroup`, such as `bpf_get_current_task_btf()->cgroups->dfl_cgrp` for the cGroup of the current task, or one obtained with the [`bpf_cgroup_from_id`](../kfuncs/bpf_cgroup_from_id.md) kfunc.
+
+With `flags` set to `0`, the helper only looks the value up. This is enough to use the map as a set of cGroups since a cGroup is in the set when it has a value.
+
+The return value is a pointer to the value itself, or `NULL` if the cGroup has no value or it could not be created.
 
 ### Program types
 
@@ -85,5 +88,24 @@ This helper call can be used with the following map types:
 
 ### Example
 
-!!! example "Docs could be improved"
-    This part of the docs is incomplete, contributions are very welcome
+```c
+struct {
+    __uint(type, BPF_MAP_TYPE_CGRP_STORAGE);
+    __uint(map_flags, BPF_F_NO_PREALLOC);
+    __type(key, int);
+    __type(value, __u64);
+} cgrp_map SEC(".maps");
+
+SEC("tp_btf/sched_process_fork")
+int BPF_PROG(count_forks, struct task_struct *parent, struct task_struct *child)
+{
+    __u64 *cnt;
+
+    // count the forks of the parent task's cgroup, creating its entry on first use
+    cnt = bpf_cgrp_storage_get(&cgrp_map, parent->cgroups->dfl_cgrp, 0,
+                               BPF_LOCAL_STORAGE_GET_F_CREATE);
+    if (cnt)
+        __sync_fetch_and_add(cnt, 1);
+    return 0;
+}
+```

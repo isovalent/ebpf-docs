@@ -27,8 +27,11 @@ Delete a bpf_local_storage from a _cgroup_.
 
 ## Usage
 
-!!! example "Docs could be improved"
-    This part of the docs is incomplete, contributions are very welcome
+The `map` argument must be a pointer to a [`BPF_MAP_TYPE_CGRP_STORAGE`](../map-type/BPF_MAP_TYPE_CGRP_STORAGE.md) map definition and `cgroup` a BTF pointer to the `struct cgroup` whose value you wish to delete, such as `bpf_get_current_task_btf()->cgroups->dfl_cgrp` for the cGroup of the current task, or one obtained with the [`bpf_cgroup_from_id`](../kfuncs/bpf_cgroup_from_id.md) kfunc.
+
+The return value will be `0` on success or a negative valued error number indicating a failure.
+
+Storage attached to a cGroup is automatically freed when the cGroup itself is freed. Thus, there is no need to call this helper to keep the map up to date.
 
 ### Program types
 
@@ -79,5 +82,19 @@ This helper call can be used with the following map types:
 
 ### Example
 
-!!! example "Docs could be improved"
-    This part of the docs is incomplete, contributions are very welcome
+```c
+struct {
+    __uint(type, BPF_MAP_TYPE_CGRP_STORAGE);
+    __uint(map_flags, BPF_F_NO_PREALLOC);
+    __type(key, int);
+    __type(value, __u64);
+} cgrp_map SEC(".maps");
+
+SEC("tp_btf/sched_process_exit")
+int BPF_PROG(delete_cgrp_storage, struct task_struct *task)
+{
+    // delete the value of the exiting task's cgroup from cgrp_map
+    bpf_cgrp_storage_delete(&cgrp_map, task->cgroups->dfl_cgrp);
+    return 0;
+}
+```
