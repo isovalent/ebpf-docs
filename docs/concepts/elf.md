@@ -1,8 +1,5 @@
 # ELF (Executable Link-able Format)
 
-
-# ELF (Executable and Link-able Format)
-
 ELF is a standard file format used by Unix-like operating systems for executable files, relocatable object files, shared libraries, and core dumps.
 
 In eBPF, compilers such as Clang generate ELF object files containing compiled BPF instructions and additional information required by user space loaders. This information includes program sections, map definitions, symbols, relocation entries, and BTF metadata.
