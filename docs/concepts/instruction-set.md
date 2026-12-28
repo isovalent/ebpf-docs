@@ -40,4 +40,4 @@ Instructions are grouped into classes according to their operations:
 
 For a complete description of instruction encoding, operations, and instruction classes, see the [Linux kernel eBPF instruction set documentation].
 
-[Linux kernel eBPF instruction set documentation]: https://docs.kernel.org/bpf/instruction-set.html
+[Linux kernel eBPF instruction set documentation]: https://origin.kernel.org/doc/html/next/bpf/standardization/instruction-set.html
