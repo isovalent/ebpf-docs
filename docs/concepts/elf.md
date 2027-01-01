@@ -3,7 +3,7 @@
 ## What is ELF
 ELF (Executable and Linkable Format) is a standard file format for compiled code, used by Linux, Android, the BSDs, <nospell>Solaris</nospell> and many embedded systems. Programs, shared libraries and the object files produced by a compiler can all be ELF files. An ELF file stores its contents in named sections, along with tables that describe where everything is.
 
-eBPF programs written in C are compiled into ELF object files (`.o`). A [loader](loader.md) in userspace reads the file and passes its contents to the kernel with the `bpf()` syscall. A loader can be a command-line tool, such as `bpftool`, `ip` or `tc`, or an application that uses a loader library, such as `libbpf`. The kernel never parses the ELF file itself.
+eBPF programs written in C are compiled into ELF object files (`.o`). A [loader](loader.md) in userspace reads the file and passes its contents to the kernel with the `bpf()` syscall. A loader can be a command-line tool, such as `bpftool`, `ip` or `tc`, or an application that uses a loader library, such as `libbpf`.
 
 An eBPF object file has three main parts:
 
@@ -137,15 +137,15 @@ The section name of a program tells the loader its type, and can also include wh
 
 Larger programs often use sections that the example leaves empty or does not have:
 
-| Section         | Contents                                                                                                                                                                                                                                 |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.data`, `.bss` | Writable global and static variables. `.data` holds initialized variables and `.bss` holds uninitialized ones. The loader [creates a map](../ebpf-library/libbpf/userspace/bpf_map__initial_value.md) for each section, as it does for `.rodata` |
-| `.text`         | [Functions](../linux/concepts/functions.md) without a `SEC()`. The loader copies each one into every program that calls it                                                                                                               |
-| `.kconfig`      | Variables marked with [`__kconfig`](../ebpf-library/libbpf/ebpf/__kconfig.md). The loader sets them from the kernel's configuration                                                                                                      |
-| `.ksyms`        | Kernel symbols marked with [`__ksym`](../ebpf-library/libbpf/ebpf/__ksym.md). The loader looks up each symbol in the running kernel                                                                                                      |
-| `.struct_ops`   | Structures of function pointers that let eBPF programs implement a kernel interface. The loader creates a [struct ops](../linux/program-type/BPF_PROG_TYPE_STRUCT_OPS.md) map for each one                                               |
+| Section         | Contents                                                                                                                                                                                                                                                             |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.data`, `.bss` | Writable global and static variables. `.data` holds initialized variables and `.bss` holds uninitialized or zero-initialized ones. The loader [creates a map](../ebpf-library/libbpf/userspace/bpf_map__initial_value.md) for each section, as it does for `.rodata` |
+| `.text`         | [Functions](../linux/concepts/functions.md) without a `SEC()`. The loader copies each one into every program that calls it                                                                                                                                           |
+| `.kconfig`      | Variables marked with [`__kconfig`](../ebpf-library/libbpf/ebpf/__kconfig.md). The loader sets them from the kernel's configuration                                                                                                                                  |
+| `.ksyms`        | Kernel symbols marked with [`__ksym`](../ebpf-library/libbpf/ebpf/__ksym.md). The loader looks up each symbol in the running kernel                                                                                                                                  |
+| `.struct_ops`   | Structures of function pointers that let eBPF programs implement a kernel interface. The loader creates a [struct ops](../linux/program-type/BPF_PROG_TYPE_STRUCT_OPS.md) map for each one                                                                           |
 
-Symbols marked with `__kconfig` or `__ksym` are not defined in the file. They are listed in `.symtab` as undefined symbols, and the loader resolves them.
+`.kconfig` and `.ksyms` are not actual sections in the file, `llvm-readelf -S` does not list them. They are names recorded in `.BTF`, which tell the loader to get the values of those symbols from the running kernel.
 
 ## How loaders use the ELF file
 
